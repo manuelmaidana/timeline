@@ -192,13 +192,21 @@ body {
   letter-spacing: -0.01em;
 }
 
+.moment-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-1);
+}
+
 .moment-preview {
   margin: 0;
   font-size: 0.8rem;
   line-height: 1.4;
-  color: var(--ink-1);
+  color: var(--ink-2);
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -291,16 +299,23 @@ body {
   border-color: var(--accent);
 }
 
-.zoomed-date {
+.year-btn {
+  appearance: none;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
-  background: transparent;
-  border: none;
+  background: var(--accent-dim);
+  border: 1px solid transparent;
   outline: none;
-  width: 6.5em;
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-soft), background 0.2s var(--ease-soft);
+}
+.year-btn:active {
+  transform: scale(0.94);
 }
 
 .save-indicator {
@@ -343,6 +358,20 @@ body {
 }
 .zoomed-title::placeholder { color: var(--ink-2); }
 
+.zoomed-subtitle {
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--ink-1);
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  font-family: inherit;
+  resize: none;
+}
+.zoomed-subtitle::placeholder { color: var(--ink-2); }
+
 .zoomed-content {
   flex: 1;
   font-size: 0.95rem;
@@ -357,6 +386,117 @@ body {
   min-height: 0;
 }
 .zoomed-content::placeholder { color: var(--ink-2); }
+
+/* --- Year picker (scroll wheel) --- */
+.year-picker {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease-soft);
+}
+.year-picker.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.year-picker-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 7, 9, 0.65);
+  backdrop-filter: blur(6px);
+}
+
+.year-picker-sheet {
+  position: relative;
+  width: min(260px, 70vw);
+  background: linear-gradient(160deg, var(--bg-2), var(--bg-1));
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  transform: scale(0.92) translateY(8px);
+  transition: transform 0.28s var(--ease);
+  box-shadow: 0 20px 40px -20px rgba(0,0,0,0.7);
+}
+.year-picker.open .year-picker-sheet {
+  transform: scale(1) translateY(0);
+}
+
+.year-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--ink-1);
+}
+
+.year-picker-done {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.2rem 0.3rem;
+}
+.year-picker-done:active { transform: scale(0.94); }
+
+.year-wheel {
+  position: relative;
+  height: 168px;
+}
+
+.year-wheel-highlight {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  top: 50%;
+  height: 34px;
+  transform: translateY(-50%);
+  background: var(--accent-dim);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.year-wheel-list {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+}
+.year-wheel-list::-webkit-scrollbar { display: none; }
+.year-wheel-list { scrollbar-width: none; }
+
+.year-wheel-pad {
+  height: 67px;
+}
+
+.year-wheel-item {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  font-size: 1rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.15s var(--ease-soft), font-size 0.15s var(--ease-soft);
+  cursor: pointer;
+}
+.year-wheel-item.selected {
+  color: var(--ink-0);
+  font-size: 1.15rem;
+  font-weight: 650;
+}
 
 /* preview tile placeholder invisibility while zoomed */
 .moment.is-active .moment-inner {
